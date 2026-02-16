@@ -1,0 +1,9 @@
+{
+  "name": "SHUVO ( final) ",
+  "description": "A comprehensive healthcare platform featuring AI-driven medication management, professional consultation networks, health metric calculators, and a nationwide emergency services directory.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>HealthGuard AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=sf+pro+display:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['SF Pro Display', 'Inter', 'sans-serif'],
+              heading: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              primary: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                900: '#1e3a8a',
+              },
+            },
+            boxShadow: {
+              'glass-light': '0 8px 32px 0 rgba(31, 38, 135, 0.10)',
+              'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.50)',
+              'glow': '0 0 20px rgba(59, 130, 246, 0.5)',
+              'liquid': '0 20px 40px rgba(0,0,0,0.2)',
+            },
+            animation: {
+              'float': 'float 8s ease-in-out infinite',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-15px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --chart-text: #64748b;
+        --sat: env(safe-area-inset-top);
+        --sab: env(safe-area-inset-bottom);
+        --sal: env(safe-area-inset-left);
+        --sar: env(safe-area-inset-right);
+      }
+
+      html.dark {
+        --chart-text: #ffffff;
+      }
+
+      body {
+        font-family: 'SF Pro Display', 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+        transition: color 0.3s ease, background-color 0.3s ease;
+        overscroll-behavior-y: none;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+
+      /* Mobile Optimization */
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+      
+      /* --- LIQUID GLASS UI (Enhanced Transparency) --- */
+
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(30px) saturate(180%);
+        -webkit-backdrop-filter: blur(30px) saturate(180%);
+        transition: background 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      html.dark .glass-panel {
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(30px) saturate(180%);
+        -webkit-backdrop-filter: blur(30px) saturate(180%);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+      }
+
+      /* --- INPUTS & FORMS (Liquid Style) --- */
+      
+      .glass-input, .glass-button {
+        backdrop-filter: blur(20px);
+        background-color: rgba(255, 255, 255, 0.3);
+        transition: all 0.2s ease;
+      }
+
+      html.dark input, html.dark select, html.dark textarea {
+        background-color: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+      }
+      
+      html.dark input::placeholder, html.dark textarea::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      html.dark input:focus, html.dark select:focus, html.dark textarea:focus {
+        background-color: rgba(0, 0, 0, 0.5);
+        border-color: rgba(59, 130, 246, 0.5);
+      }
+      
+      /* --- UTILITIES --- */
+      .high-performance-mode * {
+        transition-duration: 80ms !important; 
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+      }
+
+      body.high-contrast .glass-panel,
+      body.high-contrast .glass-input,
+      body.high-contrast .glass-button {
+        backdrop-filter: none !important;
+        background-color: #ffffff !important;
+        border: 2px solid #000000 !important;
+        box-shadow: none !important;
+        color: #000000 !important;
+      }
+      
+      body.high-contrast.dark .glass-panel,
+      body.high-contrast.dark .glass-input,
+      body.high-contrast.dark .glass-button {
+        background-color: #000000 !important;
+        border: 2px solid #ffffff !important;
+        color: #ffffff !important;
+      }
+
+      .texture-overlay {
+        background-image: url("https://www.transparenttextures.com/patterns/noise-lines.png");
+        opacity: 0.05;
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+      }
+
+      /* --- CONVENIENT SCROLLING --- */
+      html {
+        scroll-padding-top: 6rem; /* Offset for sticky headers */
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(156, 163, 175, 0.5);
+        border-radius: 100vh;
+      }
+      html.dark ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.8); }
+      html.dark ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.5); }
+      
+      .pt-safe { padding-top: env(safe-area-inset-top); }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/client": "https://aistudiocdn.com/react-dom@^19.2.0/client",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.4.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="antialiased text-black dark:text-white selection:bg-primary-500 selection:text-white">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
